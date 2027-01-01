@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
+import { Analytics } from '@vercel/analytics/react';
 import { courses, resources } from './data.js';
 import './style.css';
 
@@ -212,6 +213,7 @@ function App() {
     <MochiMascot page={page} />
     {typeof document !== 'undefined' && createPortal(<AnimatePresence>{selectedProject && <motion.div className="brief-backdrop" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)setSelectedProject(null);}} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:.18}}><motion.section className="brief-modal" role="dialog" aria-modal="true" aria-labelledby="brief-title" initial={{opacity:0,y:28,scale:.96}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:18,scale:.97}} transition={{type:'spring',stiffness:280,damping:26}}><div className="brief-modal-top"><span>🐼 PANDA PROJECT BRIEF</span><button className="brief-close" onClick={()=>setSelectedProject(null)} aria-label="Close project brief">×</button></div><div className="brief-modal-content"><div className="eyebrow">{selectedProject.level} · HANDS-ON PROJECT</div><h2 id="brief-title">{selectedProject.title}</h2><div className="tag-row">{selectedProject.tags.split(' · ').map(tag=><span key={tag}>{tag}</span>)}</div><p className="brief-goal">{selectedProject.goal}</p><h3>Build it step by step</h3><ol className="brief-steps">{selectedProject.steps.map((step,index)=><li key={step}><span>{String(index+1).padStart(2,'0')}</span>{step}</li>)}</ol><h3>What to submit</h3><ul className="brief-deliverables">{selectedProject.deliverables.map(item=><li key={item}>{item}</li>)}</ul><div className="brief-footer"><span>Build small. Test often. Explain what you learned.</span><button className="btn btn-primary" onClick={()=>{setSelectedProject(null);setToast('Project brief ready — start building!');}}>Got it <span>↗</span></button></div></div></motion.section></motion.div>}</AnimatePresence>, document.body)}
     {toast && <div className="toast">{toast}</div>}
+    <Analytics />
   </div>;
 }
 
