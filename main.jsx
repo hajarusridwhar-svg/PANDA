@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { courses, resources } from './data.js';
 import './style.css';
+import { Analytics } from '@vercel/analytics/react';
 
 const readProgress = () => {
   try { return JSON.parse(localStorage.getItem('panda-progress') || '{}'); }
@@ -317,4 +318,9 @@ function FolderPanel({title,subtitle,count,open,onToggle,children}) {
 function CourseCard({item,progress,onClick}) { const pct=Math.round(progress/item.duration*100); return <button className="course-card" onClick={onClick}><div className="course-card-top"><span className="course-icon">{item.id==='python'?'Py':item.id==='sql'?'DB':item.id==='git'?'GH':'⌘'}</span><span className="course-tag">{item.tag}</span></div><div className="course-meta">{item.level} <span>·</span> {item.duration} days</div><h3>{item.name}</h3><p>{item.description}</p><div className="course-card-bottom"><span>{progress}/{item.duration} lessons</span><span className="card-arrow">↗</span></div><div className="progress-track"><i style={{width:`${pct}%`}}/></div></button>; }
 function PlannedCourseCard() { return <div className="course-card planned-course-card"><div className="course-card-top"><span className="course-icon">&lt;/&gt;</span><span className="course-tag">Coming soon</span></div><div className="course-meta">HTML <span>·</span> CSS <span>·</span> JavaScript</div><h3>Web Development</h3><p>Build responsive websites and modern web apps, from HTML foundations to React and Next.js.</p><div className="course-card-bottom"><span>Course in preparation</span><span className="card-arrow">↗</span></div><div className="progress-track"><i style={{width:'0%'}}/></div></div>; }
 
-createRoot(document.getElementById('root')).render(<App />);
+createRoot(document.getElementById('root')).render(
+  <>
+    <App />
+    <Analytics />
+  </>
+);
